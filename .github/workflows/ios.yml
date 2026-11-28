@@ -38,38 +38,6 @@ jobs:
 
       - run: flutter pub get
 
-      - name: Backup custom iOS files
-        run: |
-          mkdir -p /tmp/ios_custom
-          cp ios/Runner/AppDelegate.swift /tmp/ios_custom/
-          cp ios/Runner/CallKitService.swift /tmp/ios_custom/
-          cp ios/Runner/SocketKeepaliveService.swift /tmp/ios_custom/
-          cp ios/Runner/Info.plist /tmp/ios_custom/
-          cp ios/Runner/GoogleService-Info.plist /tmp/ios_custom/
-          cp ios/register_files.rb /tmp/ios_custom/
-
-      - name: Generate iOS folder
-        run: flutter create --platforms=ios .
-
-      - name: Restore custom iOS files
-        run: |
-          cp /tmp/ios_custom/AppDelegate.swift ios/Runner/AppDelegate.swift
-          cp /tmp/ios_custom/CallKitService.swift ios/Runner/CallKitService.swift
-          cp /tmp/ios_custom/SocketKeepaliveService.swift ios/Runner/SocketKeepaliveService.swift
-          cp /tmp/ios_custom/Info.plist ios/Runner/Info.plist
-          cp /tmp/ios_custom/GoogleService-Info.plist ios/Runner/GoogleService-Info.plist
-          cp /tmp/ios_custom/register_files.rb ios/register_files.rb
-
-      - name: Register Swift files in Xcode project
-        run: |
-          gem install xcodeproj --quiet
-          ruby ios/register_files.rb
-
-      - name: Set minimum iOS deployment target to 13.0
-        run: |
-          sed -i '' 's/IPHONEOS_DEPLOYMENT_TARGET = 12.0/IPHONEOS_DEPLOYMENT_TARGET = 13.0/g' ios/Runner.xcodeproj/project.pbxproj
-          echo "platform :ios, '13.0'" | cat - ios/Podfile > /tmp/Podfile && mv /tmp/Podfile ios/Podfile
-
       - name: Build iOS (no signing)
         run: flutter build ios --release --no-codesign
 
