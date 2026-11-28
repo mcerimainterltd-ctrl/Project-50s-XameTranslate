@@ -1,4 +1,4 @@
-name: XameTranslate Release APK
+name: XameTranslator Release APK
 
 on:
   push:
@@ -103,33 +103,33 @@ jobs:
       - name: Rename APK
         run: |
           mv build/app/outputs/flutter-apk/app-release.apk \
-            build/app/outputs/flutter-apk/XameTranslate_v${{ steps.version.outputs.name }}_build${{ github.run_number }}.apk
+            build/app/outputs/flutter-apk/XameTranslator_v${{ steps.version.outputs.name }}_build${{ github.run_number }}.apk
 
       - name: Rename AAB
         run: |
           mv build/app/outputs/bundle/release/app-release.aab \
-            build/app/outputs/bundle/release/XameTranslate_v${{ steps.version.outputs.name }}_build${{ github.run_number }}.aab
+            build/app/outputs/bundle/release/XameTranslator_v${{ steps.version.outputs.name }}_build${{ github.run_number }}.aab
 
       - uses: actions/upload-artifact@v4
         with:
-          name: XameTranslate-v${{ steps.version.outputs.name }}-build${{ github.run_number }}
-          path: build/app/outputs/flutter-apk/XameTranslate_*.apk
+          name: XameTranslator-v${{ steps.version.outputs.name }}-build${{ github.run_number }}
+          path: build/app/outputs/flutter-apk/XameTranslator_*.apk
           retention-days: 30
 
       - uses: actions/upload-artifact@v4
         with:
-          name: XameTranslate-AAB-v${{ steps.version.outputs.name }}-build${{ github.run_number }}
-          path: build/app/outputs/bundle/release/XameTranslate_*.aab
+          name: XameTranslator-AAB-v${{ steps.version.outputs.name }}-build${{ github.run_number }}
+          path: build/app/outputs/bundle/release/XameTranslator_*.aab
           retention-days: 30
 
       - name: GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.version.outputs.name }}-build${{ github.run_number }}
-          name: XameTranslate v${{ steps.version.outputs.name }} (build ${{ github.run_number }})
+          name: XameTranslator v${{ steps.version.outputs.name }} (build ${{ github.run_number }})
           files: |
-            build/app/outputs/flutter-apk/XameTranslate_*.apk
-            build/app/outputs/bundle/release/XameTranslate_*.aab
+            build/app/outputs/flutter-apk/XameTranslator_*.apk
+            build/app/outputs/bundle/release/XameTranslator_*.aab
           generate_release_notes: false
 
       - name: Cleanup

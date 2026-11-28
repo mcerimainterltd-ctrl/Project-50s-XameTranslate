@@ -1,4 +1,4 @@
-name: Check XameTranslate Signing Key
+name: Check XameTranslator Signing Key
 
 on:
   workflow_dispatch:
