@@ -1,0 +1,32 @@
+name: Scaffold Flutter project (one-off)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  scaffold:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.38.10'
+          channel: stable
+
+      - name: Create project
+        run: flutter create . --org com.xametranslator --project-name xametranslator --platforms android,ios --description "XameTranslator voice and text translator"
+
+      - name: Patch package name, SDK and signing
+        run: python3 .github/scripts/scaffold_patch.py
+
+      - name: Commit skeleton
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add Flutter skeleton (com.xametranslator.app)"
+          git push
